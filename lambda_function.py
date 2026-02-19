@@ -1,5 +1,5 @@
+
 import json
-import boto3
 
 # -----------------------------
 #  DICCIONARIO DE NOMBRES
@@ -96,20 +96,16 @@ def lambda_handler(event, context):
     if not nombre or nombre not in datos:
         return {
             "statusCode": 400,
+            "headers": {"Content-Type": "application/json"},
             "body": json.dumps({"mensaje": "Nombre no encontrado"})
         }
 
     info = datos[nombre]
 
-    # Aquí iría el envío real con SES (cuando lo activéis)
-    # ses = boto3.client("ses")
-    # ses.send_email(...)
-
     return {
         "statusCode": 200,
+        "headers": {"Content-Type": "application/json"},
         "body": json.dumps({
-            "mensaje": f"Mensaje enviado a {nombre}",
-            "email": info["email"],
-            "texto": info["mensaje"]
+            "mensaje": info["mensaje"]
         })
     }
